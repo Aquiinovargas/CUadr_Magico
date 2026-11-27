@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cuadro Mágico</title>
+    <meta name="description" content="Resuelve cuadros mágicos y avanza por nueve niveles de dificultad.">
+    <meta name="theme-color" content="#1f4fa3">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <canvas id="gameCanvas" width="900" height="600"></canvas>
+    <script src="js/sonido.js"></script>
+    <script src="js/juego.js"></script>
+    <script>
+        if ("serviceWorker" in navigator)
+        {
+            window.addEventListener("load", () =>
+            {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(error => console.error("No se pudo registrar el service worker:", error));
+            });
+        }
+    </script>
+</body>
+</html>

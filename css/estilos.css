@@ -1,0 +1,24 @@
+html, body 
+{
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #eef1f6 0%, #d9e0ea 100%);
+    font-family: "Segoe UI", system-ui, Arial, sans-serif;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+#gameCanvas 
+{
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    display: block;
+    background: #f2f4f8;
+    touch-action: none;
+}
