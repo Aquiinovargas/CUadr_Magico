@@ -355,12 +355,20 @@ const cuadromV9 =
         inp.maxLength = this.MAX_NOMBRE;
         inp.placeholder = "Escribe tu nombre";
         inp.autocomplete = "off";
+        inp.autocapitalize = "words";
+        inp.inputMode = "text";
+        inp.enterKeyHint = "done";
         inp.spellcheck = false;
         inp.setAttribute("aria-label", "Nombre del jugador");
         inp.style.cssText = "position:fixed;display:none;box-sizing:border-box;opacity:1;border:0;outline:none;background:transparent;" +
             "color:#14305f;caret-color:#2f6fd0;font-family:Segoe UI,system-ui,Arial,sans-serif;font-weight:700;" +
             "text-align:center;padding:0 12px;user-select:text;-webkit-user-select:text;touch-action:manipulation;z-index:10;";
-        inp.addEventListener("pointerdown", () => inp.focus());
+        inp.addEventListener("pointerdown", () =>
+        {
+            inp.focus();
+            inp.select();
+        });
+        inp.addEventListener("touchstart", () => inp.focus(), { passive: true });
         inp.addEventListener("keydown", (e) =>
         {
             if (e.key === "Enter")
@@ -377,7 +385,10 @@ const cuadromV9 =
     {
         this.scene = "nombre";
         this.inputNombre.value = "";
-        setTimeout(() => { if (this.scene === "nombre") { this.inputNombre.focus(); this.inputNombre.select(); } }, 50);
+        const pendiente = !!this.partidaPend;
+        this.colocarInput(280, pendiente ? 344 : 326, 340, pendiente ? 48 : 52);
+        this.inputNombre.focus();
+        this.inputNombre.select();
     },
 
     confirmarNombre()
@@ -443,7 +454,7 @@ const cuadromV9 =
         inp.style.top = (r.top + (this.oy + y * this.k) * cs) + "px";
         inp.style.width = (w * this.k * cs) + "px";
         inp.style.height = (h * this.k * cs) + "px";
-        inp.style.fontSize = (24 * this.k * cs) + "px";
+        inp.style.fontSize = Math.max(16, 24 * this.k * cs) + "px";
         inp.style.display = "block";
     },
 

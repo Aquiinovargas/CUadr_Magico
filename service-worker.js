@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "cuadro-magico-v1";
+const CACHE_NAME = "cuadro-magico-v2";
 const APP_ASSETS =
 [
     "./",
